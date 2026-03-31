@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capacitación EPEF N°1 – Vehículos Livianos | Mantoverde</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#f0ede8;color:#1c1c1c}
+  a{color:inherit;text-decoration:none}
+
+  /* HEADER */
+  header{background:#CC4E10;color:#fff;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  header h1{font-size:1.05rem;font-weight:600;letter-spacing:.5px}
+  header span{font-size:.8rem;opacity:.85}
+
+  /* HERO */
+  .hero{background:#1c1c1c;color:#fff;padding:3rem 2rem 2.5rem;text-align:center}
+  .hero .badge{display:inline-block;background:rgba(204,78,16,.25);border:1px solid #CC4E10;color:#ffb38a;font-size:.75rem;letter-spacing:2px;padding:4px 14px;border-radius:20px;margin-bottom:1rem}
+  .hero h2{font-size:2.6rem;font-weight:700;line-height:1.15}
+  .hero h2 span{color:#CC4E10}
+  .hero p{margin-top:.75rem;color:#aaa;font-size:1rem}
+  .hero-meta{margin-top:1.5rem;display:flex;justify-content:center;gap:2rem;flex-wrap:wrap}
+  .hero-meta div{text-align:center}
+  .hero-meta .num{font-size:2rem;font-weight:700;color:#CC4E10}
+  .hero-meta .lbl{font-size:.75rem;color:#888;margin-top:2px}
+
+  /* NAV TABS */
+  nav.tabs{background:#fff;border-bottom:2px solid #e8e4de;display:flex;overflow-x:auto;position:sticky;top:57px;z-index:99}
+  nav.tabs button{flex-shrink:0;background:none;border:none;padding:.85rem 1.4rem;font-size:.88rem;cursor:pointer;color:#6b6b6b;font-weight:500;border-bottom:3px solid transparent;transition:all .15s;white-space:nowrap}
+  nav.tabs button.active{color:#CC4E10;border-bottom-color:#CC4E10}
+  nav.tabs button:hover:not(.active){color:#1c1c1c;background:#faf8f5}
+
+  /* SECTIONS */
+  .section{display:none;max-width:960px;margin:2rem auto;padding:0 1.5rem 4rem}
+  .section.show{display:block}
+
+  /* CARD */
+  .card{background:#fff;border-radius:12px;border:1px solid #e8e4de;margin-bottom:1.25rem;overflow:hidden}
+  .card-header{background:#1c1c1c;color:#fff;padding:.75rem 1.25rem;font-size:.95rem;font-weight:600;display:flex;align-items:center;gap:.75rem}
+  .card-header .dot{width:10px;height:10px;border-radius:50%;background:#CC4E10;flex-shrink:0}
+  .card-body{padding:1.25rem}
+  .card-body p,.card-body li{font-size:.92rem;line-height:1.65;color:#333}
+  .card-body ul{padding-left:1.3rem}
+  .card-body li{margin-bottom:.35rem}
+
+  /* GRID */
+  .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:1.25rem}
+  .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;margin-bottom:1.25rem}
+
+  /* INFO BOX */
+  .info-box{background:#fff;border:1px solid #e8e4de;border-radius:12px;overflow:hidden}
+  .info-box .ib-top{background:#CC4E10;height:5px}
+  .info-box .ib-body{padding:1.1rem}
+  .info-box .ib-icon{width:40px;height:40px;border-radius:10px;background:#faece7;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:.75rem}
+  .info-box h4{font-size:.92rem;font-weight:600;color:#1c1c1c;margin-bottom:.5rem}
+  .info-box p{font-size:.85rem;color:#6b6b6b;line-height:1.55}
+
+  /* RULE ROW */
+  .rule-row{display:flex;align-items:stretch;margin-bottom:.5rem;border-radius:8px;overflow:hidden;border:1px solid #e8e4de}
+  .rule-row .rr-label{background:#CC4E10;color:#fff;font-size:.82rem;font-weight:600;padding:.65rem .9rem;min-width:160px;display:flex;align-items:center}
+  .rule-row .rr-val{background:#fff;padding:.65rem .9rem;font-size:.85rem;color:#333;display:flex;align-items:center;flex:1}
+
+  /* ALERT */
+  .alert{background:#fff3ed;border-left:4px solid #CC4E10;border-radius:0 8px 8px 0;padding:.9rem 1.1rem;margin-bottom:1rem;font-size:.9rem;color:#7a2800}
+  .alert strong{font-weight:700}
+
+  /* DANGER */
+  .danger{background:#fcebeb;border-left:4px solid #c0392b;border-radius:0 8px 8px 0;padding:.9rem 1.1rem;margin-bottom:.75rem;font-size:.88rem;color:#7b1f1f}
+
+  /* OK */
+  .ok-box{background:#eaf3de;border-left:4px solid #1e7b34;border-radius:0 8px 8px 0;padding:.9rem 1.1rem;margin-bottom:.75rem;font-size:.88rem;color:#1e4a24}
+
+  /* TWO COL */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem}
+  @media(max-width:640px){.two-col{grid-template-columns:1fr}}
+
+  /* STEPS */
+  .steps{counter-reset:step}
+  .step{display:flex;gap:1rem;margin-bottom:1rem;align-items:flex-start}
+  .step-num{width:36px;height:36px;border-radius:50%;background:#CC4E10;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;margin-top:2px}
+  .step-body h4{font-size:.92rem;font-weight:600;color:#1c1c1c}
+  .step-body p{font-size:.85rem;color:#6b6b6b;margin-top:3px;line-height:1.55}
+
+  /* TABLE */
+  table{width:100%;border-collapse:collapse;font-size:.85rem}
+  th{background:#1c1c1c;color:#fff;padding:.55rem .8rem;text-align:left;font-weight:600}
+  td{padding:.5rem .8rem;border-bottom:1px solid #e8e4de;color:#333}
+  tr:nth-child(even) td{background:#faf8f5}
+
+  /* TAGS */
+  .tag{display:inline-block;font-size:.75rem;padding:2px 10px;border-radius:20px;margin:2px}
+  .tag.red{background:#fcebeb;color:#a32d2d}
+  .tag.green{background:#eaf3de;color:#1e7b34}
+  .tag.blue{background:#e6f1fb;color:#185fa5}
+  .tag.amber{background:#faeeda;color:#854f0b}
+
+  /* QUIZ */
+  .q-num{font-size:.8rem;color:#aaa;margin-bottom:.35rem}
+  .q-text{font-size:1rem;font-weight:600;color:#1c1c1c;margin-bottom:1rem}
+  .opt{background:#f5f3ef;border:1px solid #e8e4de;border-radius:8px;padding:.75rem 1rem;margin-bottom:.6rem;cursor:pointer;font-size:.9rem;color:#1c1c1c;transition:all .12s}
+  .opt:hover{background:#faece7;border-color:#CC4E10}
+  .opt.correct{background:#eaf3de;border-color:#1e7b34;color:#1e4a24}
+  .opt.wrong{background:#fcebeb;border-color:#c0392b;color:#7b1f1f}
+  .feedback{font-size:.85rem;margin-top:.75rem;padding:.75rem 1rem;border-radius:8px;display:none}
+  .feedback.ok-f{background:#eaf3de;color:#1e4a24}
+  .feedback.err-f{background:#fcebeb;color:#7b1f1f}
+  .progress-wrap{background:#e8e4de;border-radius:4px;height:5px;margin-bottom:1.25rem;overflow:hidden}
+  .progress-fill{height:100%;background:#CC4E10;transition:width .3s;border-radius:4px}
+  #next-btn{display:none;background:#CC4E10;color:#fff;border:none;border-radius:8px;padding:.6rem 1.4rem;font-size:.9rem;cursor:pointer;margin-top:.75rem}
+  #next-btn:hover{background:#a83d0c}
+  .score-wrap{text-align:center;padding:2rem}
+  .score-wrap .score-icon{font-size:3rem;margin-bottom:.75rem}
+  .score-wrap h3{font-size:1.5rem;font-weight:700}
+  .score-wrap p{color:#6b6b6b;margin-top:.5rem}
+  #restart-btn{background:#CC4E10;color:#fff;border:none;border-radius:8px;padding:.65rem 1.6rem;font-size:.9rem;cursor:pointer;margin-top:1.25rem}
+
+  /* FOOTER */
+  footer{background:#1c1c1c;color:#888;text-align:center;padding:1.5rem;font-size:.8rem}
+  footer strong{color:#CC4E10}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>⛏ Capstone Copper · Mantoverde — EPEF N°1 Vehículos Livianos</h1>
+  <span>CC.MV.GSSO.E001 · v0 · 01/12/2023</span>
+</header>
+
+<div class="hero">
+  <div class="badge">ESTÁNDAR PARA LA ELIMINACIÓN DE FATALIDADES</div>
+  <h2>Vehículos <span>Livianos</span></h2>
+  <p>Capacitación simplificada para todo el personal y contratistas de Mantoverde</p>
+  <div class="hero-meta">
+    <div><div class="num">12</div><div class="lbl">slides / módulos</div></div>
+    <div><div class="num">5</div><div class="lbl">años máx. antigüedad op.</div></div>
+    <div><div class="num">150K</div><div class="lbl">km máx. en operaciones</div></div>
+    <div><div class="num">100%</div><div class="lbl">obligatorio para todos</div></div>
+  </div>
+</div>
+
+<nav class="tabs" id="tabs">
+  <button class="active" onclick="show('intro')">¿De qué trata?</button>
+  <button onclick="show('equipo')">El vehículo</button>
+  <button onclick="show('conductor')">El conductor</button>
+  <button onclick="show('emergencia')">Emergencias</button>
+  <button onclick="show('quiz')">Verifica lo aprendido</button>
+</nav>
+
+<!-- ══════════════════ INTRO ══════════════════ -->
+<div class="section show" id="s-intro">
+  <div class="grid-3">
+    <div class="info-box">
+      <div class="ib-top"></div>
+      <div class="ib-body">
+        <div class="ib-icon">🚗</div>
+        <h4>Vehículos incluidos</h4>
+        <p>Camionetas, furgones y vans de hasta 12 pasajeros y máximo 4,5 t de peso total.</p>
+      </div>
+    </div>
+    <div class="info-box">
+      <div class="ib-top"></div>
+      <div class="ib-body">
+        <div class="ib-icon">👷</div>
+        <h4>¿A quién aplica?</h4>
+        <p>Personal propio y contratistas de <strong>todas las empresas</strong> que trabajen en áreas de Mantoverde.</p>
+      </div>
+    </div>
+    <div class="info-box">
+      <div class="ib-top"></div>
+      <div class="ib-body">
+        <div class="ib-icon">⚠️</div>
+        <h4>Carácter: obligatorio</h4>
+        <p>Donde diga <strong>"debe"</strong> en el estándar, no es sugerencia — es una obligación.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="dot"></div>Antigüedad máxima de los vehículos</div>
+    <div class="card-body">
+      <div class="two-col">
+        <div>
+          <strong style="color:#CC4E10">Uso operacional (Mina / Planta)</strong>
+          <ul style="margin-top:.5rem">
+            <li>Máximo <strong>5 años</strong> de antigüedad</li>
+            <li>Máximo <strong>150.000 km</strong></li>
+            <li>Se aplica lo que ocurra primero</li>
+          </ul>
+        </div>
+        <div>
+          <strong style="color:#CC4E10">Uso administrativo</strong>
+          <ul style="margin-top:.5rem">
+            <li>Máximo <strong>7 años</strong> de antigüedad</li>
+            <li>Máximo <strong>200.000 km</strong></li>
+            <li>Se aplica lo que ocurra primero</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="dot"></div>Acreditación del vehículo (plataforma Workmate)</div>
+    <div class="card-body">
+      <p style="margin-bottom:.75rem">Para ingresar un vehículo a Mantoverde debes cargar en la plataforma Workmate:</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <span class="tag blue">Revisión Técnica</span>
+        <span class="tag blue">SOAP</span>
+        <span class="tag blue">Permiso de Circulación</span>
+        <span class="tag green">Certificado de cumplimiento del estándar (SSO)</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ EQUIPO ══════════════════ -->
+<div class="section" id="s-equipo">
+
+  <div class="card">
+    <div class="card-header"><div class="dot"></div>Seguridad básica obligatoria</div>
+    <div class="card-body">
+      <div class="two-col">
+        <div class="step-body">
+          <h4>🔒 Cinturón de seguridad</h4>
+          <p>3 puntos, original de fábrica, para <strong>todos</strong> los ocupantes. Apoya cabezas incluido.</p>
+        </div>
+        <div class="step-body">
+          <h4>🛡️ Barra antivuelco</h4>
+          <p>Camionetas: 2 barras (exterior + interior). Furgones: jaula interior. Todas deben ser certificadas por Cesmec, SGS u otro ente competente.</p>
+        </div>
+        <div class="step-body">
+          <h4>💨 Air bags</h4>
+          <p>Originales de fábrica para conductor y copiloto.</p>
+        </div>
+        <div class="step-body">
+          <h4>🪟 Láminas anti-impacto</h4>
+          <p>En todos los vidrios. Mínimo 3 mils, certificadas e identificadas con la patente del vehículo.</p>
+        </div>
+        <div class="step-body">
+          <h4>❄️ Aire acondicionado y calefacción</h4>
+          <p>En buen estado. Los vidrios deben mantenerse <strong>cerrados</strong> al conducir.</p>
+        </div>
+        <div class="step-body">
+          <h4>📋 Lista de pre-uso</h4>
+          <p>Disponible en el vehículo. La supervisión debe revisarla habitualmente.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="dot"></div>Visibilidad y comunicación</div>
+    <div class="card-body">
+      <div class="rule-row"><div class="rr-label">Pértiga</div><div class="rr-val">Mín. 4,5 m en Mina / 4,3 m en Planta. Banderín naranja fluorescente + LED rojo flash en la punta. Completamente iluminada en área Mina.</div></div>
+      <div class="rule-row"><div class="rr-label">Baliza ámbar</div><div class="rr-val">Instalación fija y permanente en el punto más alto. Con funda para caminos públicos. <span class="tag red">Prohibidas: magnéticas o de enchufe</span></div></div>
+      <div class="rule-row"><div class="rr-label">Cintas reflectantes</div><div class="rr-val">3M DG3 Conspicuity o similar 2": <span class="tag amber">blancas adelante</span> <span class="tag amber">amarillo limón en laterales</span> <span class="tag red">rojas atrás</span></div></div>
+      <div class="rule-row"><div class="rr-label">Radio manos libres</div><div class="rr-val">Radio base con sistema manos libres, programada con frecuencias de la operación Mantoverde.</div></div>
+      <div class="rule-row"><div class="rr-label">Color del vehículo</div><div class="rr-val">Alto contraste con el entorno. <span class="tag red">Prohibidos: beige, negro u oscuros similares</span></div></div>
+      <div class="rule-row"><div class="rr-label">Sistema anticolisión</div><div class="rr-val">CAS obligatorio y calibrado para vehículos que ingresen a área Mina o interactúen con CAEX.</div></div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header"><div class="dot"></div>Neumáticos</div>
+      <div class="card-body">
+        <ul>
+          <li>Presión correcta según fabricante</li>
+          <li>Sin cortes ni "globos" en los laterales</li>
+          <li>Desgaste máximo: <strong>3 mm</strong> de profundidad</li>
+          <li>Neumático de repuesto siempre listo</li>
+          <li>Tuercas con indicador "spot check"</li>
+        </ul>
+        <div class="danger" style="margin-top:.75rem">❌ PROHIBIDO usar seguros de tuerca tipo araña</div>
+      </div>
+    </div>
+    <div class="card" style="border:2px solid #CC4E10">
+      <div class="card-header" style="background:#CC4E10"><div class="dot" style="background:#fff"></div>⚠️ Uso de cuñas — OBLIGATORIO</div>
+      <div class="card-body">
+        <div class="alert"><strong>Debes usar cuñas CADA VEZ que bajes del vehículo,</strong> sin importar si hay pendiente visible o no. Usa guantes para manipularlas.</div>
+        <ul>
+          <li>Tamaño acorde al neumático</li>
+          <li>Color: <span class="tag amber">amarillo</span> o <span class="tag amber">naranja</span></li>
+          <li>Pegadas al neumático en la parte central</li>
+        </ul>
+        <div class="danger" style="margin-top:.75rem">❌ PROHIBIDAS: cuñas negras o metálicas</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="dot"></div>Luces operativas — todas deben funcionar</div>
+    <div class="card-body" style="display:flex;flex-wrap:wrap;gap:6px">
+      <span class="tag blue">Luz alta y baja</span><span class="tag blue">Estacionamiento</span><span class="tag blue">Viraje</span><span class="tag blue">Flash emergencia</span><span class="tag blue">Patente</span><span class="tag blue">Freno + 3ª luz</span><span class="tag blue">Marcha atrás</span><span class="tag blue">Antiniebla delantero</span><span class="tag blue">Antiniebla trasero rojo</span><span class="tag blue">Foco faenero</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ CONDUCTOR ══════════════════ -->
+<div class="section" id="s-conductor">
+
+  <div class="card">
+    <div class="card-header"><div class="dot"></div>Documentos obligatorios para conducir en faena</div>
+    <div class="card-body">
+      <div class="steps">
+        <div class="step"><div class="step-num">01</div><div class="step-body"><h4>Licencia Municipal vigente</h4><p>Clase B para hasta 9 asientos. Licencia Profesional A2/A3 para 9+ pasajeros.</p></div></div>
+        <div class="step"><div class="step-num">02</div><div class="step-body"><h4>Licencia Interna Mantoverde</h4><p>Tramitada según instructivo CC.MV.GSSO.I014.</p></div></div>
+        <div class="step"><div class="step-num">03</div><div class="step-body"><h4>Hoja de Vida del Conductor</h4><p>Emitida por el Registro Civil. Máximo <strong>1 mes de antigüedad</strong>.</p></div></div>
+        <div class="step"><div class="step-num">04</div><div class="step-body"><h4>Examen Psicosensotécnico</h4><p>Válido por <strong>4 años</strong> para vehículos livianos (Art. 42 Decreto 132).</p></div></div>
+        <div class="step"><div class="step-num">05</div><div class="step-body"><h4>Curso de Manejo Defensivo</h4><p>Certificado del curso específico de Mantoverde.</p></div></div>
+        <div class="step"><div class="step-num">06</div><div class="step-body"><h4>Certificado de Examen Práctico</h4><p>Emitido por Mantoverde.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="dot"></div>Infracciones que afectan la Licencia Interna</div>
+    <div class="card-body">
+      <div class="danger"><strong>BLOQUEO TOTAL:</strong> Si en los últimos 12 meses tienes infracciones gravísimas (luz roja, disco PARE, exceso de velocidad, alcohol/drogas) con suspensión o reclusión → no puedes obtener Licencia Interna hasta que pasen 12 meses desde la infracción.</div>
+      <div class="alert"><strong>CARTA DE COMPROMISO:</strong> Si la infracción gravísima tiene entre 12 meses y 3 años de antigüedad, se requiere una carta de compromiso.</div>
+      <div class="ok-box">✅ Infracciones con multa simple, sin importar antigüedad, no requieren requisitos adicionales.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="dot"></div>Reglas clave al conducir</div>
+    <div class="card-body">
+      <div class="two-col">
+        <div>
+          <h4 style="margin-bottom:.5rem;color:#CC4E10">😴 Fatiga y somnolencia</h4>
+          <p>Debes informar a tu jefatura directa <strong>antes</strong> de conducir si tienes sueño o estás cansado. No subirte al vehículo en ese estado.</p>
+        </div>
+        <div>
+          <h4 style="margin-bottom:.5rem;color:#CC4E10">💡 Luces siempre encendidas</h4>
+          <p>Los focos de corto alcance deben estar encendidos <strong>en todo momento</strong> mientras el vehículo esté en movimiento.</p>
+        </div>
+        <div>
+          <h4 style="margin-bottom:.5rem;color:#CC4E10">📋 Pre-uso obligatorio</h4>
+          <p>Antes de usar el vehículo. Si hay cambio de conductor en el mismo turno, el nuevo conductor debe repetir el pre-uso.</p>
+        </div>
+        <div>
+          <h4 style="margin-bottom:.5rem;color:#CC4E10">🛣️ Salir de faena</h4>
+          <p>Para viajar por caminos públicos necesitas autorización formal: jefatura directa (personal Capstone) o empresa (contratistas).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ EMERGENCIAS ══════════════════ -->
+<div class="section" id="s-emergencia">
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header"><div class="dot"></div>🔦 Kit de seguridad</div>
+      <div class="card-body">
+        <ul>
+          <li>Linterna</li>
+          <li>Guantes</li>
+          <li>Lentes de seguridad incoloros</li>
+          <li>Chaleco reflectante amarillo limón fluorescente</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="dot"></div>🔧 Kit de herramientas</div>
+      <div class="card-body">
+        <ul>
+          <li>Gata según especificación del fabricante</li>
+          <li>Llave de tuercas según especificación del fabricante</li>
+          <li>Herramienta para sacar los seguros de tuercas</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="dot"></div>🔺 Triángulos de emergencia</div>
+      <div class="card-body">
+        <p>Cada vehículo debe tener <strong>2 triángulos reflectivos</strong>. En caso de avería, instalarlos a:</p>
+        <ul style="margin-top:.5rem">
+          <li><strong>10 metros por delante</strong> del vehículo</li>
+          <li><strong>10 metros por detrás</strong> del vehículo</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="dot"></div>🧯 Extintor de incendio</div>
+      <div class="card-body">
+        <p>Extintor de <strong>PQS</strong> vigente, con carga completa y fácil acceso. Según Ley de Tránsito 18.290.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="dot"></div>🩺 Botiquín estándar Mantoverde</div>
+    <div class="card-body">
+      <p style="margin-bottom:.75rem">Obligatorio para contratistas y camionetas de Exploraciones. Guardado en caja o bolso hermético.</p>
+      <table>
+        <thead><tr><th>Ítem</th><th>Cantidad</th></tr></thead>
+        <tbody>
+          <tr><td>Guantes de Procedimientos de PVC</td><td>4 pares</td></tr>
+          <tr><td>Gafas de seguridad color cristal blanco</td><td>1 unidad</td></tr>
+          <tr><td>Tijeras pico de pato</td><td>1 unidad</td></tr>
+          <tr><td>Mantas térmicas desechables</td><td>2 unidades</td></tr>
+          <tr><td>Bolsa para desechos contaminados (amarilla)</td><td>1 unidad</td></tr>
+          <tr><td>Mascarilla para reanimación boca a boca</td><td>1 unidad</td></tr>
+          <tr><td>Apósitos grandes</td><td>5 unidades</td></tr>
+          <tr><td>Gasas (15x15)</td><td>5 paquetes</td></tr>
+          <tr><td>Venda elástica de 10 cm</td><td>2 unidades</td></tr>
+          <tr><td>Cabestrillo triangular de 1 m</td><td>2 unidades</td></tr>
+          <tr><td>Tela adhesiva transparente de 1 pulgada</td><td>1 rollo</td></tr>
+          <tr><td>Suero fisiológico de 500 cc</td><td>1 unidad</td></tr>
+          <tr><td>Parche Ocular</td><td>4 unidades</td></tr>
+          <tr><td>Férula Digital</td><td>4 unidades</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ QUIZ ══════════════════ -->
+<div class="section" id="s-quiz">
+  <div class="card">
+    <div class="card-header"><div class="dot"></div>Verifica lo que aprendiste</div>
+    <div class="card-body" id="quiz-wrap">
+      <div class="progress-wrap"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+      <div id="q-body"></div>
+    </div>
+    <div class="card-body score-wrap" id="score-wrap" style="display:none">
+      <div class="score-icon" id="score-icon">🏆</div>
+      <h3 id="score-title"></h3>
+      <p id="score-sub"></p>
+      <button id="restart-btn" onclick="restartQuiz()">Intentar de nuevo</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p><strong>EPEF N°1 — Vehículos Livianos</strong> · Capstone Copper / Mantoverde · CC.MV.GSSO.E001 · Versión 0 · Vigente desde 01/12/2023</p>
+  <p style="margin-top:.5rem">Elaborado y aprobado por la Gerencia de Seguridad y Salud Ocupacional – Mantoverde</p>
+</footer>
+
+<script>
+const questions = [
+  { q:"¿Cuántas cuñas debe tener cada vehículo liviano?", opts:["Una cuña amarilla","Dos cuñas del tamaño del neumático","Solo si hay pendiente visible","No es obligatorio tenerlas"], c:1, fb:"Correcto. Todo vehículo debe tener DOS cuñas. Su uso es obligatorio cada vez que el conductor baje, haya o no pendiente visible." },
+  { q:"¿Qué color de cuñas está PROHIBIDO?", opts:["Amarillo","Naranja","Negro","Rojo"], c:2, fb:"Correcto. Las cuñas negras están prohibidas. Deben ser amarillas o naranjas, y nunca metálicas." },
+  { q:"¿Cuántos años puede tener como máximo un vehículo en área operacional?", opts:["3 años","5 años","7 años","10 años"], c:1, fb:"Correcto. En áreas operacionales el límite es 5 años O 150.000 km, lo que ocurra primero." },
+  { q:"¿Qué altura mínima debe tener la pértiga en el área Mina?", opts:["3,5 m","4,0 m","4,3 m","4,5 m"], c:3, fb:"Correcto. La pértiga debe tener mínimo 4,5 m en área Mina y 4,3 m en área Planta, medidos desde el suelo." },
+  { q:"¿Las luces de desplazamiento deben estar encendidas...?", opts:["Solo de noche","Solo en área Mina","En todo momento al operar el vehículo","Solo en mal tiempo"], c:2, fb:"Correcto. Los focos de corto alcance deben permanecer encendidos en todo momento mientras el vehículo esté operando." },
+  { q:"¿Cuántos triángulos de emergencia debe llevar cada vehículo?", opts:["1","2","3","4"], c:1, fb:"Correcto. Cada vehículo debe tener 2 triángulos reflectivos, instalados a 10 m por delante y por detrás en caso de avería." },
+  { q:"El examen psicosensotécnico del conductor dura como máximo:", opts:["1 año","2 años","4 años","5 años"], c:2, fb:"Correcto. Es válido por 4 años para conductores de vehículos livianos, según Art. 42 del Decreto 132." },
+  { q:"Si un elemento crítico del pre-uso está fuera de estándar, el vehículo:", opts:["Se usa con cuidado","Se reporta al final del turno","Se deja inmediatamente fuera de servicio","Se le pide permiso al supervisor para continuar"], c:2, fb:"Correcto. Cualquier elemento crítico fuera de estándar obliga a dejar el vehículo fuera de servicio de inmediato." },
+];
+
+let cur=0, score=0, answered=false;
+
+function renderQ() {
+  const q = questions[cur];
+  document.getElementById('prog').style.width = (cur/questions.length*100)+'%';
+  let html = `<div class="q-num">Pregunta ${cur+1} de ${questions.length}</div><div class="q-text">${q.q}</div>`;
+  q.opts.forEach((o,i) => html += `<div class="opt" id="opt${i}" onclick="answer(${i})">${o}</div>`);
+  html += `<div class="feedback" id="fb"></div><button id="next-btn" onclick="nextQ()">${cur===questions.length-1?'Ver resultado':'Siguiente →'}</button>`;
+  document.getElementById('q-body').innerHTML = html;
+  answered = false;
+}
+
+function answer(i) {
+  if(answered) return;
+  answered = true;
+  const q = questions[cur];
+  document.querySelectorAll('.opt').forEach((el,idx) => {
+    el.style.cursor='default';
+    if(idx===q.c) el.classList.add('correct');
+    else if(idx===i&&i!==q.c) el.classList.add('wrong');
+  });
+  const fb = document.getElementById('fb');
+  fb.textContent = q.fb;
+  fb.style.display = 'block';
+  fb.className = 'feedback ' + (i===q.c ? 'ok-f' : 'err-f');
+  if(i===q.c) score++;
+  document.getElementById('next-btn').style.display='inline-block';
+}
+
+function nextQ() {
+  cur++;
+  if(cur>=questions.length) showResult();
+  else renderQ();
+}
+
+function showResult() {
+  document.getElementById('prog').style.width='100%';
+  document.getElementById('quiz-wrap').style.display='none';
+  const sw = document.getElementById('score-wrap');
+  sw.style.display='block';
+  const pct = Math.round(score/questions.length*100);
+  document.getElementById('score-icon').textContent = pct>=80?'🏆':pct>=60?'👍':'📖';
+  document.getElementById('score-title').textContent = score+' de '+questions.length+' correctas ('+pct+'%)';
+  document.getElementById('score-sub').textContent = pct>=80?'¡Excelente! Conoces bien el estándar.':pct>=60?'Bien, pero repasa los módulos donde tuviste dudas.':'Te recomendamos revisar el material nuevamente antes de operar.';
+}
+
+function restartQuiz() {
+  cur=0; score=0; answered=false;
+  document.getElementById('quiz-wrap').style.display='block';
+  document.getElementById('score-wrap').style.display='none';
+  renderQ();
+}
+
+function show(id) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('show'));
+  document.getElementById('s-'+id).classList.add('show');
+  document.querySelectorAll('nav.tabs button').forEach((b,i)=>{
+    b.classList.remove('active');
+  });
+  const idx=['intro','equipo','conductor','emergencia','quiz'].indexOf(id);
+  document.querySelectorAll('nav.tabs button')[idx].classList.add('active');
+  if(id==='quiz'&&cur===0&&!answered) renderQ();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
